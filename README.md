@@ -1,135 +1,189 @@
+<div align="center">
+
 # Hey, I'm Resta Nugroho 👋
 
 ### Software Developer · Mobile & Web Applications
 
-I'm a software developer from Indonesia who enjoys building digital products, exploring new technologies, and turning ideas into real projects.
+Software developer dari Indonesia yang suka membangun produk digital, mengeksplorasi teknologi baru, dan mengubah ide menjadi proyek nyata.
 
-Currently developing digital products and technology solutions through **PT Yhoiki Digital Nusantara**, while continuously improving my skills in software development and design.
+Saat ini mengembangkan produk digital dan solusi teknologi melalui **PT Yhoiki Digital Nusantara**.
 
 🌐 [Portfolio](https://restanugroho.my.id) · 💼 [LinkedIn](https://www.linkedin.com/in/resta-nugroho-622086325) · 📸 [Instagram](https://www.instagram.com/kendotion_) · 📧 [Email](mailto:restanugroho21@gmail.com)
+
+</div>
 
 ---
 
 ## 🚀 What I'm Building
 
-### 🏢 PT Yhoiki Digital Nusantara
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>🏔️ Ndaki App</h3>
+      <p>Aplikasi mobile hiking & outdoor dengan peta, location tracking, dan pengalaman berbasis AI.</p>
+      <sub>PT Yhoiki Digital Nusantara</sub>
+    </td>
+    <td width="33%" valign="top">
+      <h3>💻 Yho Agency</h3>
+      <p>Layanan digital untuk bisnis: pengembangan website & aplikasi, branding, dan UI/UX design.</p>
+      <sub>PT Yhoiki Digital Nusantara</sub>
+    </td>
+    <td width="33%" valign="top">
+      <h3>🤝 Anres Store</h3>
+      <p>Toko digital independen: top-up game, aplikasi premium, jasa tugas akademik, dan PPOB.</p>
+      <sub>🌐 <a href="https://anrestore.site">anrestore.site</a></sub>
+    </td>
+  </tr>
+</table>
 
-A technology company focused on developing digital products and delivering technology solutions.
+<details>
+<summary><b>Kontribusi di Anres Store</b></summary>
 
-**Our main initiatives:**
+<table>
+  <tr>
+    <td>🎨 Logo & brand guidelines</td>
+    <td>🖼️ Brand identity & Instagram feed</td>
+    <td>🌐 Website development</td>
+  </tr>
+  <tr>
+    <td>💬 WhatsApp bot integration</td>
+    <td>💳 Payment gateway</td>
+    <td>🔌 Product provider integrations</td>
+  </tr>
+</table>
 
-- 🏔️ **Ndaki App** — A hiking and outdoor mobile application featuring maps, location tracking, and AI-assisted experiences.
-- 💻 **Yho Agency** — Digital services for businesses, including website and application development, branding, and UI/UX design.
-
-### 🤝 Anres Store — Business Collaboration
-
-An independent digital store offering game top-ups, premium apps, academic task assistance, and PPOB services.
-
-My contributions include:
-
-- Logo design and brand guidelines
-- Brand identity and Instagram feed design
-- Website development
-- WhatsApp bot integration
-- Payment gateway and product provider integrations
-
-🌐 [anrestore.site](https://anrestore.site)
+</details>
 
 ---
 
 ## 💻 Tech Stack
 
+<div align="center">
+
 **Languages**
 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)
+<table>
+  <tr>
+    <td align="center" width="100"><img src="https://skillicons.dev/icons?i=js" width="52" height="52"><br><sub><b>JavaScript</b></sub></td>
+    <td align="center" width="100"><img src="https://skillicons.dev/icons?i=ts" width="52" height="52"><br><sub><b>TypeScript</b></sub></td>
+    <td align="center" width="100"><img src="https://skillicons.dev/icons?i=php" width="52" height="52"><br><sub><b>PHP</b></sub></td>
+    <td align="center" width="100"><img src="https://img.shields.io/badge/-%20-4479A1?style=for-the-badge&logo=postgresql&logoColor=white" height="52"><br><sub><b>SQL</b></sub></td>
+    <td align="center" width="100"><img src="https://skillicons.dev/icons?i=py" width="52" height="52"><br><sub><b>Python</b></sub></td>
+    <td align="center" width="100"><img src="https://skillicons.dev/icons?i=cs" width="52" height="52"><br><sub><b>C#</b></sub></td>
+  </tr>
+</table>
 
 **Mobile & Frontend**
 
-![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+<table>
+  <tr>
+    <td align="center" width="110"><img src="https://skillicons.dev/icons?i=react" width="52" height="52"><br><sub><b>React Native</b></sub></td>
+    <td align="center" width="110"><img src="https://skillicons.dev/icons?i=react" width="52" height="52"><br><sub><b>React</b></sub></td>
+    <td align="center" width="110"><img src="https://skillicons.dev/icons?i=nextjs" width="52" height="52"><br><sub><b>Next.js</b></sub></td>
+    <td align="center" width="110"><img src="https://skillicons.dev/icons?i=tailwind" width="52" height="52"><br><sub><b>Tailwind CSS</b></sub></td>
+  </tr>
+</table>
 
 **Backend & Database**
 
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+<table>
+  <tr>
+    <td align="center" width="100"><img src="https://skillicons.dev/icons?i=nodejs" width="52" height="52"><br><sub><b>Node.js</b></sub></td>
+    <td align="center" width="100"><img src="https://skillicons.dev/icons?i=laravel" width="52" height="52"><br><sub><b>Laravel</b></sub></td>
+    <td align="center" width="100"><img src="https://skillicons.dev/icons?i=postgres" width="52" height="52"><br><sub><b>PostgreSQL</b></sub></td>
+    <td align="center" width="100"><img src="https://skillicons.dev/icons?i=supabase" width="52" height="52"><br><sub><b>Supabase</b></sub></td>
+    <td align="center" width="100"><img src="https://skillicons.dev/icons?i=firebase" width="52" height="52"><br><sub><b>Firebase</b></sub></td>
+  </tr>
+</table>
 
 **Tools & Integrations**
 
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
-![Mapbox](https://img.shields.io/badge/Mapbox-000000?style=for-the-badge&logo=mapbox&logoColor=white)
+<table>
+  <tr>
+    <td align="center" width="100"><img src="https://skillicons.dev/icons?i=git" width="52" height="52"><br><sub><b>Git</b></sub></td>
+    <td align="center" width="100"><img src="https://skillicons.dev/icons?i=github" width="52" height="52"><br><sub><b>GitHub</b></sub></td>
+    <td align="center" width="100"><img src="https://skillicons.dev/icons?i=vercel" width="52" height="52"><br><sub><b>Vercel</b></sub></td>
+    <td align="center" width="100"><img src="https://img.shields.io/badge/-%20-000000?style=for-the-badge&logo=mapbox&logoColor=white" height="52"><br><sub><b>Mapbox</b></sub></td>
+  </tr>
+</table>
 
 **AI Tools & Development Workflow**
 
-![OpenAI Codex](https://img.shields.io/badge/OpenAI_Codex-412991?style=for-the-badge&logo=openai&logoColor=white)
-![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white)
-![Google Antigravity](https://img.shields.io/badge/Google_Antigravity-4285F4?style=for-the-badge&logo=google&logoColor=white)
+<table>
+  <tr>
+    <td align="center" width="120"><img src="https://img.shields.io/badge/-%20-412991?style=for-the-badge&logo=openai&logoColor=white" height="52"><br><sub><b>OpenAI Codex</b></sub></td>
+    <td align="center" width="120"><img src="https://img.shields.io/badge/-%20-D97757?style=for-the-badge&logo=claude&logoColor=white" height="52"><br><sub><b>Claude Code</b></sub></td>
+    <td align="center" width="120"><img src="https://img.shields.io/badge/-%20-4285F4?style=for-the-badge&logo=google&logoColor=white" height="52"><br><sub><b>Antigravity</b></sub></td>
+  </tr>
+</table>
 
-- **AI-Assisted Development** — Using AI to build features and develop applications.
-- **AI-Augmented Software Development** — Integrating AI into the software development workflow.
-- **AI-Assisted Debugging** — Using AI to identify issues and troubleshoot code.
+<sub>AI-Assisted Development · AI-Augmented Software Development · AI-Assisted Debugging</sub>
 
 **Design & Creative Tools**
 
-![Adobe Photoshop](https://img.shields.io/badge/Adobe_Photoshop-31A8FF?style=for-the-badge&logo=adobephotoshop&logoColor=white)
-![Adobe Illustrator](https://img.shields.io/badge/Adobe_Illustrator-FF9A00?style=for-the-badge&logo=adobeillustrator&logoColor=white)
-![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
-![Canva](https://img.shields.io/badge/Canva-00C4CC?style=for-the-badge&logo=canva&logoColor=white)
-![CapCut](https://img.shields.io/badge/CapCut-000000?style=for-the-badge&logo=capcut&logoColor=white)
+<table>
+  <tr>
+    <td align="center" width="100"><img src="https://skillicons.dev/icons?i=ps" width="52" height="52"><br><sub><b>Photoshop</b></sub></td>
+    <td align="center" width="100"><img src="https://skillicons.dev/icons?i=ai" width="52" height="52"><br><sub><b>Illustrator</b></sub></td>
+    <td align="center" width="100"><img src="https://skillicons.dev/icons?i=figma" width="52" height="52"><br><sub><b>Figma</b></sub></td>
+    <td align="center" width="100"><img src="https://img.shields.io/badge/-%20-00C4CC?style=for-the-badge&logo=canva&logoColor=white" height="52"><br><sub><b>Canva</b></sub></td>
+    <td align="center" width="100"><img src="https://img.shields.io/badge/-%20-000000?style=for-the-badge&logo=capcut&logoColor=white" height="52"><br><sub><b>CapCut</b></sub></td>
+  </tr>
+</table>
 
-- Graphic design and visual branding
-- UI/UX design and prototyping
-- Video editing and visual content creation
+<sub>Graphic design & visual branding · UI/UX design & prototyping · Video editing & visual content</sub>
 
----
-
-## 🧠 Currently Exploring
-
-- AI-powered applications and integrations
-- Blockchain and Web3 technologies
-- Software architecture, testing, and deployment
-
-I continuously explore new ways to build reliable software, integrate AI into practical development workflows, and create better digital experiences.
+</div>
 
 ---
 
-## 💼 A Little More About Me
+## 🧠 Currently Exploring · 💼 About Me
 
-- 🎓 Information Technology student at UIN Salatiga
-- 🚀 Founder of PT Yhoiki Digital Nusantara
-- 🌱 Founder of Yhoiki Community, with 3,000+ members
-- 🎨 Freelancer with 200+ design orders and 5 programming and development projects
-- 🔍 System audit experience involving transaction flows and service integrations
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🧠 Currently Exploring</h3>
+      <ul>
+        <li>AI-powered applications & integrations</li>
+        <li>Blockchain & Web3</li>
+        <li>Software architecture, testing, & deployment</li>
+      </ul>
+      <sub>Terus mencari cara membangun software yang andal, mengintegrasikan AI ke workflow pengembangan, dan menciptakan pengalaman digital yang lebih baik.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <h3>💼 A Little More About Me</h3>
+      <ul>
+        <li>🎓 Mahasiswa Information Technology, UIN Salatiga</li>
+        <li>🚀 Founder PT Yhoiki Digital Nusantara</li>
+        <li>🌱 Founder Yhoiki Community (3.000+ anggota)</li>
+        <li>🎨 Freelancer: 200+ order desain & 5 proyek programming</li>
+        <li>🔍 Pengalaman system audit: transaction flow & service integration</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 🎓 Education
+## 🎓 Education · 🤝 Let's Connect
 
-**Bachelor's Degree in Information Technology — In Progress**  
-Universitas Islam Negeri Salatiga, Indonesia
-
----
-
-## 🤝 Let's Connect
-
-I'm always open to learning, collaborating, and building useful products with other people.
-
-🌐 [Portfolio](https://restanugroho.my.id)  
-💼 [LinkedIn](https://www.linkedin.com/in/resta-nugroho-622086325)  
-📸 [Instagram](https://www.instagram.com/kendotion_)  
-📧 [Email](mailto:restanugroho21@gmail.com)  
-🌱 [Yhoiki Community](https://chat.whatsapp.com/IWwp8JBaGHN1am1qzm2VYT)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🎓 Education</h3>
+      <b>Bachelor's Degree in Information Technology</b> — <i>In Progress</i><br>
+      Universitas Islam Negeri Salatiga, Indonesia
+    </td>
+    <td width="50%" valign="top">
+      <h3>🤝 Let's Connect</h3>
+      🌐 <a href="https://restanugroho.my.id">Portfolio</a><br>
+      💼 <a href="https://www.linkedin.com/in/resta-nugroho-622086325">LinkedIn</a><br>
+      📸 <a href="https://www.instagram.com/kendotion_">Instagram</a><br>
+      📧 <a href="mailto:restanugroho21@gmail.com">Email</a><br>
+      🌱 <a href="https://chat.whatsapp.com/IWwp8JBaGHN1am1qzm2VYT">Yhoiki Community</a>
+    </td>
+  </tr>
+</table>
 
 <p align="center">
   <i>Beyond Limits, Beyond Imaginations.</i>

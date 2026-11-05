@@ -185,6 +185,9 @@ Saat ini mengembangkan produk digital dan solusi teknologi melalui **PT Yhoiki D
   </tr>
 </table>
 
+
+
+
 <p align="center">
   <i>Beyond Limits, Beyond Imaginations.</i>
 </p>

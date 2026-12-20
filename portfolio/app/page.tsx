@@ -1,3 +1,5 @@
+import Stack from './Stack'
+import { Words, Layer, Layers } from './Words'
 import { Sculpture, SmoothScroll } from './Motion'
 
 const projects = [
@@ -11,17 +13,17 @@ const projects = [
 function HeroSection(){
   return <section className="hero" id="top">
     <header><a className="word" href="#top">resta<span>✳</span></a>
-      <nav><a href="#work">Work</a><a href="#about">About</a><a href="#design">Design</a></nav>
+      <nav><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#design">Design</a></nav>
       <a href="#contact">Let’s talk ↗</a>
     </header>
     <div className="stage">
       <div className="type"><p className="label"><i/> Salatiga, Indonesia</p>
         <h1><b><span>Resta</span></b><b><span>Nugroho.</span></b></h1>
-        <p className="role">Software engineer, founder<br/>and graphic designer.</p>
+        <Words className="role" text="I build ~software, design ^brands and grow *digital *businesses."/>
       </div>
-      <Sculpture/>
+      <Layer by={12} className="sculpture"><Sculpture/></Layer>
     </div>
-    <div className="bottom"><a href="#work"><span>↓</span> Selected work</a><small>Portfolio / 2026</small></div>
+    <div className="bottom"><a href="#work"><span>↓</span> Selected work</a><a href="#skills">Explore my skills ↘</a></div>
   </section>
 }
 
@@ -42,10 +44,10 @@ function ProjectsSection(){
   return <section id="work" className="block"><small>01 / Portfolio</small><h2>Selected work<sup>(05)</sup></h2>
     <div className="grid">{projects.map(([name,type,description,url],i)=>
       <article key={name}><div className={'print p'+i} aria-hidden="true">
-        {i===0?<><Landscape/><div className="phone"><Landscape/><strong>Ndaki</strong></div></>:
-        i===1?<><Landscape/><strong>ndaki.</strong></>:
-        i===2?<div className="fan">{Array.from({length:12},(_,j)=><i key={j} style={{transform:'rotate('+j*15+'deg)'}}/>)}</div>:
-        i===3?<strong>anres<span>✳</span></strong>:<><div className="rings"/><strong>Yhoiki OS</strong></>}
+        {i===0?<><Layer by={5} className="backdrop"><Landscape/></Layer><Layer by={-9} className="device"><div className="phone"><Landscape/><strong>Ndaki</strong></div></Layer></>:
+        i===1?<><Layer by={6} className="backdrop"><Landscape/></Layer><Layer by={-15}><strong>ndaki.</strong></Layer></>:
+        i===2?<Layer className="fanLayer" by={-12}><div className="fan">{Array.from({length:12},(_,j)=><i key={j} style={{transform:'rotate('+j*15+'deg)'}}/>)}</div></Layer>:
+        i===3?<Layer by={-13}><strong>anres<span>✳</span></strong></Layer>:<><div className="rings"/><Layer by={-12}><strong>Yhoiki OS</strong></Layer></>}
       </div>
       <h3>{url?<a href={'https://'+url} target="_blank" rel="noreferrer">{name} ↗</a>:name}</h3>
       <small>{type}</small><p>{description}</p></article>)}</div>
@@ -53,9 +55,9 @@ function ProjectsSection(){
 }
 
 function SkillsSection(){
-  return <section id="about" className="block split"><small>02 / About me</small><div>
+  return <section id="about" className="block split"><small>03 / About me</small><div>
     <h2>From identity<br/>to interface.</h2>
-    <p>I’m Resta, founder of PT Yhoiki Digital Nusantara and a student of Information Technology at UIN Salatiga. My work ranges from designing a store’s first logo to building its checkout flow.</p>
+    <Words text="I’m Resta, founder of ~PT ~Yhoiki ~Digital ~Nusantara and an Information Technology student at ^UIN ^Salatiga. I work on both sides of a store, from the *logo on its storefront to the *code behind checkout."/>
     {[
       ['Engineering','React Native, Next.js, TypeScript, Laravel, PostgreSQL and Supabase.'],
       ['Design','Visual identity, social media graphics and interface prototypes in Illustrator, Photoshop and Figma.'],
@@ -65,14 +67,14 @@ function SkillsSection(){
 }
 
 function DesignSection(){
-  return <section id="design" className="block"><small>03 / Graphic design</small><h2>Visual studies.</h2>
-    <div className="studies"><div className="print">Type<br/>in <em>motion.</em></div>
+  return <section id="design" className="block"><small>04 / Graphic design</small><h2>Visual studies.</h2>
+    <div className="studies"><div className="print"><div>Type<br/>in <em>motion.</em></div></div>
     <div className="print">{Array.from({length:6},(_,i)=><span key={i}>Form</span>)}</div></div>
     <p>Two typography experiments created for this portfolio.</p></section>
 }
 
 function ContactSection(){
-  return <footer id="contact" className="block"><small>04 / Contact</small>
+  return <footer id="contact" className="block"><small>05 / Contact</small>
     <h2><a href="mailto:restanugroho21@gmail.com">Let’s talk ↗</a></h2>
     <a href="mailto:restanugroho21@gmail.com">restanugroho21@gmail.com</a>
     <div className="bottom"><nav><a href="https://github.com/restanugroho">GitHub</a><a href="https://www.linkedin.com/in/resta-nugroho-622086325">LinkedIn</a><a href="https://www.instagram.com/kendotion_">Instagram</a></nav><a href="#top">Top ↑</a></div>
@@ -80,5 +82,5 @@ function ContactSection(){
 }
 
 export default function MainPage(){
-  return <main><SmoothScroll/><HeroSection/><ProjectsSection/><SkillsSection/><DesignSection/><ContactSection/></main>
+  return <Layers><main><SmoothScroll/><HeroSection/><ProjectsSection/><Stack/><SkillsSection/><DesignSection/><ContactSection/></main></Layers>
 }

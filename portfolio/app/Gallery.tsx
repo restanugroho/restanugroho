@@ -1,5 +1,6 @@
 'use client'
 
+import { Title } from './Depth'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 export function Gallery({ children }: { children: ReactNode }) {
@@ -19,18 +20,38 @@ export function Gallery({ children }: { children: ReactNode }) {
       position = 0,
       fromWheel = false,
       delay = 0
+    const cards = Array.from(track.querySelectorAll('article'))
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)')
     function sync() {
-      if (!media.matches) return
+      if (!motion.matches) return
+      if (!media.matches) {
+        const bounds = cards.map((card) => card.getBoundingClientRect())
+        bounds.forEach((rect, i) => {
+          const progress = Math.min(
+            1,
+            Math.max(0, (innerHeight - rect.top) / (innerHeight + rect.height)),
+          )
+          cards[i].style.setProperty('--drift', String(progress * 2 - 1))
+        })
+        return
+      }
       const offset = root.getBoundingClientRect().top - bar
       position = Math.max(0, Math.min(distance, -offset))
       track.style.transform = 'translate3d(' + -position + 'px,0,0)'
-      setIndex(Math.round(position / step))
+      // Imagery and captions move at different speeds within the horizontal track.
+      const page = position / step
+      cards.forEach((card, i) => {
+        const local = Math.max(-1, Math.min(1, page - i + 0.5))
+        card.style.setProperty('--drift', String(local))
+      })
+      setIndex(Math.round(page))
     }
     function measure() {
       root.classList.toggle('horizontal', media.matches)
       if (!media.matches) {
         root.style.removeProperty('height')
         track.style.removeProperty('transform')
+        sync()
         return
       }
       bar =
@@ -103,6 +124,7 @@ export function Gallery({ children }: { children: ReactNode }) {
     window.addEventListener('wheel', wheel, { passive: true })
     window.addEventListener('scroll', scroll, { passive: true })
     window.addEventListener('pointerdown', cancel)
+    motion.addEventListener('change', measure)
     media.addEventListener('change', measure)
     window.addEventListener('resize', measure)
     return () => {
@@ -110,6 +132,7 @@ export function Gallery({ children }: { children: ReactNode }) {
       cancel()
       observer.disconnect()
       track.removeEventListener('focusin', focus)
+      motion.removeEventListener('change', measure)
       media.removeEventListener('change', measure)
       window.removeEventListener('scroll', scroll)
       window.removeEventListener('resize', measure)
@@ -123,9 +146,9 @@ export function Gallery({ children }: { children: ReactNode }) {
         <div className="workHeader">
           <div>
             <small>01 / Portfolio</small>
-            <h2>
-              Selected work<sup>(05)</sup>
-            </h2>
+            <Title text="Selected work">
+              <sup>(05)</sup>
+            </Title>
           </div>
           <div className="arrows">
             <button

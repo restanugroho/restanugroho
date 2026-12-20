@@ -1,3 +1,4 @@
+import { Title, Rosette } from './Depth'
 import Nav from './Nav'
 import { Gallery } from './Gallery'
 import Studies from './Studies'
@@ -208,16 +209,20 @@ function ProjectsSection() {
 function SkillsSection() {
   return (
     <section id="about" className="block split">
-      <small>03 / About me</small>
+      <div className="asideTitle">
+        <small>03 / About me</small>
+        <Rosette />
+      </div>
       <div>
         <h2>
-          <span className="fill">
-            From identity
-            <br />
-            to interface.
+          <span className="line">
+            <span className="fill">From identity</span>
+          </span>{' '}
+          <span className="line">
+            <span className="fill">to interface.</span>
           </span>
         </h2>
-        <Words text="I’m Resta, founder of ~PT ~Yhoiki ~Digital ~Nusantara and an Information Technology student at ^UIN ^Salatiga. I work on both sides of a store, from the *logo on its storefront to the *code behind checkout." />
+        <Words text="I founded ~PT ~Yhoiki ~Digital ~Nusantara and study Information Technology at ^UIN ^Salatiga. For *Anres *Store, I designed the ~logo and built the ~checkout ~flow." />
         {[
           [
             'Engineering',
@@ -246,7 +251,7 @@ function DesignSection() {
   return (
     <section id="design" className="block">
       <small>04 / Graphic design</small>
-      <h2>Visual studies.</h2>
+      <Title text="Visual studies." />
       <div className="studies">
         <div className="print">
           <div>
@@ -269,7 +274,11 @@ function ContactSection() {
     <footer id="contact" className="block">
       <small>05 / Contact</small>
       <h2>
-        <a href="mailto:restanugroho21@gmail.com">Let’s talk ↗</a>
+        <a href="mailto:restanugroho21@gmail.com" aria-label="Let’s talk">
+          <span className="contactWord">Let’s</span>{' '}
+          <span className="contactWord">talk</span>{' '}
+          <span className="contactWord">↗</span>
+        </a>
       </h2>
       <a href="mailto:restanugroho21@gmail.com">restanugroho21@gmail.com</a>
       <div className="bottom">

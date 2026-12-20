@@ -5,6 +5,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
+import { chapterMotion } from './Depth'
 
 // Adapted from Naresh Khatri's SmoothScroll, see THIRD_PARTY.txt.
 export function SmoothScroll() {
@@ -49,48 +50,7 @@ export function SmoothScroll() {
         duration: 0.85,
         ease: 'power4.out',
       })
-      gsap.utils.toArray<HTMLElement>('.print').forEach((el) => {
-        gsap.from(el, {
-          clipPath: 'inset(12% 0 0 0)',
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 95%', once: true },
-        })
-      })
-      gsap.fromTo(
-        '.fill',
-        { '--amount': '0%' },
-        {
-          '--amount': '100%',
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.split',
-            start: 'top 82%',
-            end: 'top 20%',
-            scrub: 0.32,
-          },
-        },
-      )
-      gsap.to('.studies em', {
-        xPercent: 16,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.studies',
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.35,
-        },
-      })
-      gsap.from('footer h2', {
-        yPercent: 40,
-        opacity: 0.3,
-        scrollTrigger: {
-          trigger: 'footer',
-          start: 'top bottom',
-          end: 'top 60%',
-          scrub: 0.4,
-        },
-      })
+      chapterMotion()
       gsap.utils
         .toArray<HTMLElement>('.block>small,.workHeader small')
         .forEach((el) => {

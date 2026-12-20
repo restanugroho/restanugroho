@@ -996,6 +996,8 @@ footer {
   z-index: -1;
 }
 .pad.enhanced canvas {
+  /* Composite the WebGL layer separately as it passes under the fixed header. */
+  filter: saturate(1.045);
   opacity: 1;
 }
 .pad [data-cap] {
@@ -1438,5 +1440,173 @@ footer {
   .role {
     font-size: 16px;
     max-width: 100%;
+  }
+}
+
+/* Depth is scoped to the visual content; anchors and input hit areas stay fixed. */
+.srTitle {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.mask,
+.glyph,
+.line,
+.contactWord {
+  display: inline-block;
+}
+.mask {
+  vertical-align: bottom;
+  overflow: clip;
+  padding: 0.13em 0.085em 0.22em;
+  margin: -0.13em -0.085em -0.22em;
+}
+.glyph {
+  transform-origin: left bottom;
+}
+.kinetic {
+  white-space: nowrap;
+  width: fit-content;
+  max-width: 100%;
+}
+.line {
+  display: block;
+  white-space: nowrap;
+}
+.fill {
+  display: inline-block;
+  padding-right: 0.08em;
+}
+#skills,
+#design,
+.split,
+.workInner {
+  overflow: clip;
+}
+#skills .zoomFrame {
+  transform-origin: 50% 50%;
+}
+.split .asideTitle {
+  color: var(--blue);
+  align-self: start;
+  position: sticky;
+  top: calc(var(--bar) + 5vw);
+}
+.rosette {
+  width: 80%;
+  margin: 5vw 0 0;
+  pointer-events: none;
+}
+.rosette svg {
+  display: block;
+  width: 100%;
+}
+.rosette g:last-child {
+  stroke: #7b9ffe;
+}
+.split .words {
+  font-size: clamp(22px, 2.7vw, 55px);
+  line-height: 1.32;
+  letter-spacing: -0.045em;
+  text-wrap: pretty;
+  margin: 1.2em 0 1.45em;
+}
+footer h2 {
+  overflow: clip;
+  padding: 0.12em 0.04em 0.18em;
+  margin: 0.06em 0 0.12em -0.04em;
+  white-space: nowrap;
+}
+footer h2 a {
+  display: block;
+}
+footer h2 a:focus-visible {
+  outline-offset: -4px;
+}
+footer {
+  min-height: min(74svh, 68vw);
+}
+@media (max-width: 760px) {
+  .split .asideTitle {
+    position: relative;
+    top: 0;
+  }
+  .rosette {
+    position: absolute;
+    right: 0;
+    width: 16vw;
+    top: 50%;
+    margin: 0;
+    translate: 0 -50%;
+  }
+  .split h2 {
+    font-size: 11vw;
+  }
+  .split .words {
+    font-size: clamp(21px, 5.7vw, 31px);
+  }
+  .split {
+    gap: 10vw;
+  }
+  footer {
+    min-height: 48svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track article {
+    --drift: 0;
+  }
+  .track .backdrop {
+    inset: -15% -11%;
+    translate: calc(var(--drift) * -8%) 0;
+  }
+  .track .print > div:not(.backdrop) {
+    translate: calc(var(--drift) * 17%) 0;
+  }
+  .track .fanLayer {
+    rotate: calc(var(--drift) * 85deg);
+  }
+  .track .device {
+    rotate: calc(var(--drift) * -19deg);
+  }
+  .track .rings {
+    rotate: calc(var(--drift) * 32deg);
+  }
+  .track .cardBody small {
+    display: block;
+    translate: calc(var(--drift) * 2.2%) 0;
+  }
+  .track .cardBody p {
+    translate: calc(var(--drift) * -1.9%) 0;
+  }
+  #work:not(.horizontal) .track .backdrop {
+    translate: 0 calc(var(--drift) * 5%);
+  }
+  #work:not(.horizontal) .print > div:not(.backdrop) {
+    translate: 0 calc(var(--drift) * -12%);
+  }
+  #work:not(.horizontal) .cardBody small {
+    translate: 0 calc(var(--drift) * -32%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .split .words span {
+    --ink: clamp(0, (var(--read, 999) - var(--index, 0)) / 4, 1);
+    opacity: calc(0.76 + var(--ink) * 0.24);
+    translate: 0 calc((1 - var(--ink)) * 0.24em);
+    -webkit-text-fill-color: color-mix(
+      in srgb,
+      currentColor calc(var(--ink) * 100%),
+      #405481
+    );
+  }
+  footer {
+    overflow: clip;
   }
 }

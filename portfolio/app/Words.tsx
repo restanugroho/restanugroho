@@ -24,6 +24,7 @@ export function Words({
       return
     const p = scope.current!
     if (p.getBoundingClientRect().bottom < 0) return
+    if (p.closest('.split')) return
     const words = p.querySelectorAll('span')
     const play = () => {
       animate(

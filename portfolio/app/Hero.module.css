@@ -279,6 +279,8 @@
 }
 
 .about {
+  align-content: center;
+  gap: clamp(24px, 5svh, 64px);
   min-height: 100svh;
   position: relative;
   background: white;
@@ -321,8 +323,99 @@
 
 .projects {
   min-height: 100dvh;
-  background: white;
+  position: relative;
+  overflow: clip;
+  overflow-clip-margin: 3px;
+  background: var(--black);
   outline: none;
+  view-timeline: --projects block;
+}
+
+.skills, .projects { --corner-width: min(38vw, 57svh); }
+
+.projects::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  right: calc(var(--corner-width) * .831);
+  width: calc(var(--corner-width) * .098);
+  height: 6px;
+  background: var(--black);
+}
+
+/* Same coordinates as the bottom of the skills stroke, centred at x=60. */
+.spill {
+  display: block;
+  margin-left: auto;
+  width: var(--corner-width);
+  overflow: visible;
+  fill: var(--blue);
+  transform-origin: top;
+}
+
+.ribbons {
+  height: max(100svh, 40vw);
+  margin-top: calc(var(--corner-width) * -.52);
+  position: relative;
+  display: grid;
+  align-items: center;
+}
+
+.ribbon, .backRibbon {
+  position: absolute;
+  left: -15%;
+  width: 130%;
+  overflow: hidden;
+  background: white;
+  color: black;
+  transform: rotate(-8deg);
+  font-size: clamp(48px, 9vw, 200px);
+  font-weight: 650;
+  letter-spacing: -.075em;
+  line-height: 1.24;
+  padding-bottom: .06em;
+  box-shadow: 0 .05em .18em #0005;
+}
+
+.backRibbon {
+  transform: rotate(10deg);
+  background: var(--blue);
+  color: white;
+}
+
+.reel, .reel > div, .reel span {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+}
+
+.reel svg { width: .73em; margin: .06em .32em 0; }
+.ribbon svg { color: var(--blue); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reel { animation: unwind 30s linear infinite; }
+  .backRibbon .reel { animation-direction: reverse; }
+  @supports (animation-timeline: view()) {
+    .spill {
+      animation: pour auto ease-in-out both;
+      animation-timeline: --projects;
+      animation-range: entry 0% entry 99%;
+    }
+  }
+}
+
+@keyframes unwind { to { transform: translateX(-50%); } }
+@keyframes pour {
+  0% { transform: scaleY(1.45); }
+  55% { transform: scaleY(.88); }
+  100% { transform: scaleY(0); }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .ribbon, .backRibbon { font-size: 14vw; }
+  .ribbon { transform: rotate(-16deg); }
+  .backRibbon { transform: rotate(18deg); }
 }
 .skills {
   position: relative;
@@ -335,6 +428,7 @@
   height: 100dvh;
   position: relative;
   overflow: clip;
+  overflow-clip-margin: 12svh;
   display: grid;
   place-items: center;
   color: white;
@@ -372,37 +466,30 @@
 
 .upperStroke, .lowerStroke {
   position: absolute;
-  width: min(38vw, 57svh);
+  width: var(--corner-width);
   fill: none;
   stroke: currentColor;
   stroke-width: 50;
   stroke-linecap: round;
-  stroke-dasharray: .76 1.24;
   pointer-events: none;
 }
 .upperStroke {
   top: 0;
   left: 0;
-  stroke-dashoffset: var(--upper, -.12);
+  overflow: visible;
 }
 .lowerStroke {
   right: 0;
   bottom: 0;
-  stroke-dashoffset: -.12;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .lowerStroke {
-    stroke-dashoffset: var(--lower, .76);
-  }
 }
 .ink {
   stroke: var(--black);
-  stroke-dasharray: .76 .76;
-  stroke-dashoffset: var(--ink-offset, -.12);
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: var(--ink-offset, 1);
   opacity: clamp(0, calc(var(--dock, 0) * 100), 1);
 }
 @media (max-aspect-ratio: 1/1) {
-  .upperStroke, .lowerStroke { width: min(68vw, 49svh); }
+  .skills, .projects { --corner-width: min(68vw, 49svh); }
   .skillTitle {
     font-size: 20vw;
     transform: translateY(calc((max(14dvh, min(45vw, 34svh)) - 50dvh) * var(--dock, 0))) scale(calc(1 - .56 * var(--dock, 0)));
@@ -417,7 +504,7 @@
   height: clamp(48px, 7vw, 12svh);
   fill: var(--blue);
   transform-origin: bottom;
-  transform: scaleY(-1) translateY(100%);
+  transform: scaleY(1);
   pointer-events: none;
 }
 
@@ -432,13 +519,92 @@
 }
 
 @keyframes rise {
-  0%, 100% { transform: scaleY(0) translateY(100%); }
-  35% { transform: scaleY(-1.12) translateY(100%); }
-  62% { transform: scaleY(-.76) translateY(100%); }
+  0%, 100% { transform: scaleY(0); }
+  35% { transform: scaleY(1.12); }
+  62% { transform: scaleY(.76); }
+}
+
+.menu, .links, .aboutLink {
+  --menu-size: clamp(55.692px, 5.355vw, 85.68px);
+}
+
+.aboutLink {
+  text-decoration: none;
+  width: calc(2 * var(--menu-size));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: white;
+  font-size: clamp(28px, 2.4vw, 36px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  outline-offset: 5px;
+}
+
+.aboutLink .circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+.aboutLink .circle > span:first-child { position: relative; }
+
+@media (min-width: 1024px) {
+  .about {
+    height: 100svh;
+    padding-block: 0;
+    gap: 0;
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .about > .bio { grid-row: 2; }
+  .aboutLink {
+    grid-row: 3;
+    width: min(calc(2 * var(--menu-size)), 20svh);
+    font-size: min(clamp(28px, 2.4vw, 36px), 4.5svh);
+  }
+}
+
+.lens {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: white;
+  color: var(--black);
+  font-weight: 400;
+  opacity: 0;
+  transition: opacity 180ms ease-in-out;
+}
+
+.lens .bio {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: top left;
+}
+
+.lens::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--blue);
+  border-radius: inherit;
+  box-shadow: inset 0 0 14px #154aff33;
+}
+
+.aboutLink[data-zoom] .lens { opacity: 1; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .aboutLink::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .aboutLink[data-follow] { cursor: none; }
 }
 
 .menu, .links {
-  --menu-size: clamp(55.692px, 5.355vw, 85.68px);
   --menu-gap: clamp(16px, 2.5vw, 40px);
   position: fixed;
   top: var(--menu-gap);
@@ -490,7 +656,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .menu:hover .circle::before {
+  .menu:hover .circle::before, .aboutLink[data-follow] .circle::before {
     transform: translateY(-12%);
     border-radius: 12% 12% 0 0;
     transition-duration: 580ms;
@@ -689,6 +855,7 @@
     opacity: var(--bio-opacity, 0);
   }
   .scene:not([data-about]) .about { pointer-events: none; }
+  .scene:not([data-about]) .aboutLink { visibility: hidden; }
   .hero::before {
     content: '';
     position: absolute;

@@ -52,7 +52,6 @@ export default function HeroScroll({ children }: { children: ReactNode }) {
     const keyboard = skills.querySelector<HTMLElement>('.instrument')!
     const intro = skills.querySelector<HTMLElement>('.' + styles.skillTravel)!
     const keyCount = keyboard.querySelectorAll('button').length
-    const lowerStroke = skills.querySelector<SVGPathElement>('#lower-stroke')!.ownerSVGElement!
     const bio = about.querySelector('p')!
     const letters = Array.from(bio.querySelectorAll<HTMLSpanElement>('span > span'))
     const fadeLength = 4
@@ -127,7 +126,6 @@ export default function HeroScroll({ children }: { children: ReactNode }) {
       const y = Math.max(0, window.scrollY)
       const { box: skillBox, travel, run } = skillRange()
       const entry = clamp(1 - skillBox.top / window.innerHeight)
-      const skillProgress = reduced.matches ? 1 : entry
       const titleStart = window.innerHeight * .42
       const sequence = reduced.matches ? 0 : clamp((-skillBox.top - travel) / run)
       const keyIndex = Math.min(keyCount - 1, Math.floor(sequence * keyCount))
@@ -139,15 +137,12 @@ export default function HeroScroll({ children }: { children: ReactNode }) {
       keyboard.inert = keyboardProgress < .85 || skillBox.bottom < window.innerHeight * .5
       keyboard.style.setProperty('--keyboard', String(keyboardProgress))
       skills.style.setProperty('--dock', String(dock))
-      skills.style.setProperty('--ink-offset', String(.64 - .76 * (dock + sequence * 6)))
+      // Finish the last sweep before the stroke flows into Projects.
+      skills.style.setProperty('--ink-offset', String(1 - dock - Math.min(1, sequence / .96) * 6))
       titleLetters.forEach((letter, index) => {
         const fraction = smooth((titleProgress * (titleLetters.length + 1) - index) / 2)
         letter.style.setProperty('--reveal', String(fraction))
       })
-      skills.style.setProperty('--upper', String(.76 - .88 * smooth((skillProgress - .04) / .94)))
-      const lowerBox = lowerStroke.getBoundingClientRect()
-      const visibleStroke = clamp((window.innerHeight - lowerBox.top) / lowerBox.height)
-      lowerStroke.style.setProperty('--lower', String(.76 - .88 * visibleStroke))
       const distance = container.offsetHeight - about.offsetHeight
       const start = hero.offsetHeight * .46
       const reveal = reduced.matches ? 1 : clamp((y - start) / Math.max(1, distance * .95 - start))
@@ -179,6 +174,7 @@ export default function HeroScroll({ children }: { children: ReactNode }) {
       if (!compact && links.matches(':popover-open')) links.hidePopover()
       hero.toggleAttribute('data-moving', y > 0)
       container.toggleAttribute('data-about', progress >= .97)
+      about.inert = !reduced.matches && progress < .97
       const style = hero.style
       style.setProperty('--lift', `${-Math.min(1, p * 2) * 68}svh`)
       style.setProperty('--side-opacity', String(clamp(1 - p * 2.5)))

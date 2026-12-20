@@ -1,3 +1,11 @@
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
 :root {
   --blue: #154aff;
   --black: #000;

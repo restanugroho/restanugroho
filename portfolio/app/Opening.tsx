@@ -27,9 +27,9 @@ const last = 0.42
 const liftDelay = first + (greetings.length - 2) * interval + last
 const liftDuration = 0.95
 
-function OpeningCurve() {
+export function OpeningCurve({ className = styles.curve }: { className?: string }) {
   return (
-    <svg className={styles.curve} viewBox="0 0 100 10" preserveAspectRatio="none">
+    <svg className={className} viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 0 H100 C80 13.333 20 13.333 0 0 Z" />
     </svg>
   )

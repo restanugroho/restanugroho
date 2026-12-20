@@ -9,9 +9,11 @@ const spring = { type: 'spring', stiffness: 245, damping: 20, mass: 0.75 } as co
 const pull = { ...spring, damping: 28 }
 const release = { ...spring, stiffness: 205, damping: 10, mass: 0.9, velocity: 0 }
 
-type MagneticLinkProps = ComponentPropsWithoutRef<'a'> & { href: string; hoverLabel?: string; rotatingIcon?: string; bounceOnRelease?: boolean; showDot?: boolean }
+export function useMagneticMotion(bounceOnRelease = true) {
+  function enter(event: PointerEvent<HTMLElement>) {
+    entry.current = { x: event.clientX, y: event.clientY, strength: 0 }
+  }
 
-export default function MagneticLink({ className, children, hoverLabel, rotatingIcon, showDot = true, bounceOnRelease = true, ...props }: MagneticLinkProps) {
   const x = useMotionValue(0)
   const y = useMotionValue(0)
   const dotX = useSpring(0, dotSpring)
@@ -19,7 +21,7 @@ export default function MagneticLink({ className, children, hoverLabel, rotating
   const entry = useRef<{ x: number; y: number; strength: number } | null>(null)
   const reduced = useReducedMotion()
 
-  function follow(event: PointerEvent<HTMLAnchorElement>) {
+  function follow(event: PointerEvent<HTMLElement>) {
     if (reduced || event.pointerType !== 'mouse') return
     let strength = 1
     if (bounceOnRelease) {
@@ -41,7 +43,7 @@ export default function MagneticLink({ className, children, hoverLabel, rotating
     dotY.set(dy * 0.22 * strength)
   }
 
-  function reset(link: HTMLAnchorElement) {
+  function reset(link: HTMLElement) {
     entry.current = null
     if (bounceOnRelease && !link.hasAttribute('data-pulled')) return
     link.removeAttribute('data-pulled')
@@ -57,13 +59,21 @@ export default function MagneticLink({ className, children, hoverLabel, rotating
     dotY.set(0)
   }
 
+  return { x, y, dotX, dotY, reduced, enter, follow, reset }
+}
+
+type MagneticLinkProps = ComponentPropsWithoutRef<'a'> & { href: string; hoverLabel?: string; rotatingIcon?: string; bounceOnRelease?: boolean; showDot?: boolean }
+
+export default function MagneticLink({ className, children, hoverLabel, rotatingIcon, showDot = true, bounceOnRelease = true, ...props }: MagneticLinkProps) {
+  const { x, y, dotX, dotY, reduced, enter, follow, reset } = useMagneticMotion(bounceOnRelease)
+
   return (
     <a
       {...props}
       className={[styles.link, className].filter(Boolean).join(' ')}
       data-release={(bounceOnRelease && !reduced) || undefined}
       onPointerEnter={event => {
-        entry.current = { x: event.clientX, y: event.clientY, strength: 0 }
+        enter(event)
         props.onPointerEnter?.(event)
       }}
       onPointerMove={event => {

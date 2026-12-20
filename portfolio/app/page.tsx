@@ -1,5 +1,6 @@
 import Hero from './Hero'
 import AboutLink from './AboutLink'
+import ProjectCards from './ProjectCards'
 import Opening from './Opening'
 import HeroScroll from './HeroScroll'
 import Stack from './Stack'
@@ -15,7 +16,7 @@ function ProjectRibbon({ reverse = false }: { reverse?: boolean }) {
       <div className={styles.reel}>
         {[0, 1].map(group => (
           <div key={group}>
-            {[0, 1, 2, 3].map(index => (
+            {Array.from({ length: 8 }, (_, index) => (
               <span key={index}>
                 My Project
                 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" strokeWidth="12">
@@ -80,6 +81,7 @@ export default function Home() {
                      M85 -2 C85 115 158 150 240 112 S382 35 510 82 V-2 Z" />
           </svg>
           <div className={styles.ribbons}>
+            <ProjectCards />
             <ProjectRibbon reverse />
             <ProjectRibbon />
           </div>

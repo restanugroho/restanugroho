@@ -48,6 +48,47 @@ export default function HeroScroll({ children }: { children: ReactNode }) {
     const hero = container.querySelector<HTMLElement>('section')!
     const about = container.querySelector<HTMLElement>('#about')!
     const skills = document.getElementById('skills')!
+    const projects = document.getElementById('project')!
+    const deck = projects.querySelector<HTMLElement>('.' + styles.deck)!
+    const cards = Array.from(deck.querySelectorAll<HTMLElement>('article'))
+    const opening = 125
+    const step = 80
+    const distanceUnits = opening + cards.length * step
+    projects.style.setProperty('--travel', distanceUnits + 'svh')
+
+    function moveCards(position: number) {
+      const width = cards[0].offsetWidth
+      const stride = width + window.innerWidth * .03
+      const outside = Math.max(stride, (window.innerWidth + width) / 2)
+      const active = Math.max(0, Math.ceil(position) - 1)
+      const t = clamp(position - active) - 1
+      const bounce = 2.35 * t ** 3 + 1.35 * t ** 2
+      cards.forEach((card, index) => {
+        card.inert = position - index < .35 || position - index > 1.25
+        const offset = (index - active) * stride - (index === active ? outside : stride) * bounce
+        card.style.transform = `translate3d(${offset}px, 0, 0)`
+        card.style.opacity = String(smooth((position - index) * 2.5))
+      })
+    }
+
+    let swipeX = 0
+    function beginSwipe(event: PointerEvent) {
+      if (event.pointerType !== 'touch' || reduced.matches) return
+      if (event.target instanceof Element && event.target.closest('a')) return
+      swipeX = event.clientX
+      deck.setPointerCapture(event.pointerId)
+    }
+    function finishSwipe(event: PointerEvent) {
+      if (event.pointerType !== 'touch' || reduced.matches || !event.isPrimary || !deck.hasPointerCapture(event.pointerId)) return
+      const dx = swipeX - event.clientX
+      if (Math.abs(dx) < 35) return
+      const box = projects.getBoundingClientRect()
+      const unit = (box.height - window.innerHeight) / distanceUnits
+      const current = (-box.top / unit - opening) / step
+      if (current < -.01) return
+      const next = Math.min(cards.length, Math.max(1, Math.round(current) + Math.sign(dx)))
+      window.scrollBy({ top: (next - current) * step * unit, behavior: 'smooth' })
+    }
     const titleLetters = skills.querySelectorAll<HTMLElement>('h2 span')
     const keyboard = skills.querySelector<HTMLElement>('.instrument')!
     const intro = skills.querySelector<HTMLElement>('.' + styles.skillTravel)!
@@ -125,6 +166,21 @@ export default function HeroScroll({ children }: { children: ReactNode }) {
       frame = 0
       const y = Math.max(0, window.scrollY)
       const { box: skillBox, travel, run } = skillRange()
+      const projectBox = projects.getBoundingClientRect()
+      const menuCenter = menu.offsetTop + menu.offsetHeight / 2
+      menu.toggleAttribute('data-project', projectBox.top <= menuCenter && projectBox.bottom > menuCenter)
+      const units = -projectBox.top * distanceUnits / Math.max(1, projectBox.height - window.innerHeight)
+      const split = reduced.matches ? 1 : smooth(clamp(units / opening))
+      projects.style.setProperty('--split', String(split))
+      if (!reduced.matches && (projectBox.top <= window.innerHeight || !cards[0].inert)) {
+        moveCards(Math.max(0, (units - opening) / step))
+      } else if (reduced.matches) {
+        cards.forEach(card => {
+          card.inert = false
+          card.style.removeProperty('opacity')
+          card.style.removeProperty('transform')
+        })
+      }
       const entry = clamp(1 - skillBox.top / window.innerHeight)
       const titleStart = window.innerHeight * .42
       const sequence = reduced.matches ? 0 : clamp((-skillBox.top - travel) / run)
@@ -210,6 +266,8 @@ export default function HeroScroll({ children }: { children: ReactNode }) {
     portrait.addEventListener('pointerenter', enter)
     portrait.addEventListener('pointerleave', leave)
     window.addEventListener('scroll', schedule, { passive: true })
+    deck.addEventListener('pointerdown', beginSwipe)
+    deck.addEventListener('pointerup', finishSwipe)
     window.addEventListener('resize', schedule)
     reduced.addEventListener('change', schedule)
     return () => {
@@ -227,6 +285,8 @@ export default function HeroScroll({ children }: { children: ReactNode }) {
       bio.removeAttribute('data-typing')
       highlights.forEach(part => part.removeAttribute('data-highlight'))
       window.removeEventListener('scroll', schedule)
+      deck.removeEventListener('pointerdown', beginSwipe)
+      deck.removeEventListener('pointerup', finishSwipe)
       window.removeEventListener('resize', schedule)
       reduced.removeEventListener('change', schedule)
     }

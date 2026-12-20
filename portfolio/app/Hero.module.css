@@ -354,22 +354,107 @@
 }
 
 .ribbons {
-  height: max(100svh, 40vw);
+  height: 100dvh;
   margin-top: calc(var(--corner-width) * -.52);
-  position: relative;
-  display: grid;
+  position: sticky;
+  top: 0;
+  overflow: clip;
+}
+
+.deck {
+  position: absolute;
+  inset: 15% 0;
+  display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 3vw;
+  touch-action: pan-y pinch-zoom;
+}
+
+.projectCard {
+  position: absolute;
+  width: min(44vw, 76svh);
+  height: min(62svh, 49vw);
+  padding: min(1.6vw, 2.6svh);
+  border-radius: min(2vw, 3svh);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  background: white;
+  color: var(--blue);
+  font-size: clamp(12px, min(1.25vw, 2svh), 24px);
+  font-weight: 500;
+  opacity: 0;
+}
+
+.thumbnail {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--blue);
+  border-radius: .85em;
+}
+.thumbnail img { object-fit: cover; object-position: center top; }
+.projectCard h3 { margin-top: .35em; font-size: min(3.3vw, 6svh); letter-spacing: -.055em; line-height: 1.1; }
+.projectCard p { margin-top: .4em; line-height: 1.35; }
+.projectCard a {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+  margin-top: 1em;
+  padding: .72em 1.25em;
+  border-radius: 100px;
+  text-decoration: none;
+  background: var(--blue);
+  color: white;
+  font-weight: 600;
+}
+.projectCard a span { font-size: 1.25em; line-height: 1; transition: translate 200ms; }
+.projectCard a:hover span { translate: 12% -12%; }
+
+@media (max-aspect-ratio: 1/1) {
+  .projectCard {
+    width: 78vw;
+    height: auto;
+    grid-template-rows: auto auto auto auto;
+    padding: 4vw;
+    font-size: clamp(13px, 3.6vw, 20px);
+    border-radius: 5vw;
+  }
+  .thumbnail { height: min(36.94vw, 30svh); }
+  .projectCard h3 { font-size: 7.5vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck {
+    overflow-x: auto;
+    justify-content: start;
+    padding-inline: 11vw;
+    touch-action: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .projectCard {
+    position: relative;
+    flex-shrink: 0;
+    opacity: 1;
+    scroll-snap-align: center;
+  }
 }
 
 .ribbon, .backRibbon {
+  --angle: -8deg;
+  --direction: -1;
   position: absolute;
+  top: 50%;
   left: -15%;
   width: 130%;
   overflow: hidden;
   background: white;
   color: black;
-  transform: rotate(-8deg);
-  font-size: clamp(48px, 9vw, 200px);
+  transform: translateY(calc(-50% + var(--direction) * var(--split, 0) * (50dvh - 50%)))
+    rotate(calc(var(--angle) * (1 - var(--split, 0))));
+  --ribbon-size: min(clamp(48px, 9vw, 200px), 19dvh);
+  font-size: calc(var(--ribbon-size) * (1 - .5 * var(--split, 0)));
   font-weight: 650;
   letter-spacing: -.075em;
   line-height: 1.24;
@@ -378,7 +463,8 @@
 }
 
 .backRibbon {
-  transform: rotate(10deg);
+  --angle: 10deg;
+  --direction: 1;
   background: var(--blue);
   color: white;
 }
@@ -394,6 +480,7 @@
 .ribbon svg { color: var(--blue); }
 
 @media (prefers-reduced-motion: no-preference) {
+  .projects::after { content: ''; display: block; height: var(--travel, 125svh); }
   .reel { animation: unwind 30s linear infinite; }
   .backRibbon .reel { animation-direction: reverse; }
   @supports (animation-timeline: view()) {
@@ -413,9 +500,9 @@
 }
 
 @media (max-aspect-ratio: 1/1) {
-  .ribbon, .backRibbon { font-size: 14vw; }
-  .ribbon { transform: rotate(-16deg); }
-  .backRibbon { transform: rotate(18deg); }
+  .ribbon, .backRibbon { --ribbon-size: 14vw; }
+  .ribbon { --angle: -16deg; }
+  .backRibbon { --angle: 18deg; }
 }
 .skills {
   position: relative;
@@ -626,6 +713,15 @@
 }
 
 .menu[inert] { scale: 0; }
+.menu[data-project] .circle {
+  background-color: var(--blue);
+  --menu-tone: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu .circle { transition: background-color 280ms ease; }
+}
+
 .circle, .bars {
   position: absolute;
   inset: 0;

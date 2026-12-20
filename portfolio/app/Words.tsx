@@ -24,7 +24,7 @@ export function Words({
       return
     const p = scope.current!
     if (p.getBoundingClientRect().bottom < 0) return
-    if (p.closest('.split')) return
+    if (className === 'role' || p.closest('.split')) return
     const words = p.querySelectorAll('span')
     const play = () => {
       animate(
@@ -38,13 +38,13 @@ export function Words({
           ease: 'easeOut',
           duration: fast ? 0.23 : 0.5,
           delay: stagger(fast ? 0.018 : 0.058, {
-            startDelay: fast ? 0.13 : className === 'role' ? 0.42 : 0,
+            startDelay: fast ? 0.13 : 0,
           }),
         },
       )
     }
     // Keep the server-rendered text readable before hydration.
-    if (fast || className === 'role') {
+    if (fast) {
       play()
       return
     }

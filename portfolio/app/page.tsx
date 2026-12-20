@@ -1,3 +1,4 @@
+import Opening from './Opening'
 import { Title, Rosette } from './Depth'
 import Nav from './Nav'
 import { Gallery } from './Gallery'
@@ -298,6 +299,7 @@ function ContactSection() {
 export default function MainPage() {
   return (
     <Layers>
+      <Opening />
       <Nav />
       <main>
         <SmoothScroll />

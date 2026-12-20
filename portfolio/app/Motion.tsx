@@ -44,12 +44,6 @@ export function SmoothScroll() {
         loop.style.transform = 'translate3d(' + -offset + 'px,0,0)'
       }
       gsap.ticker.add(raf)
-      gsap.from('h1 span', {
-        yPercent: 106,
-        stagger: 0.09,
-        duration: 0.85,
-        ease: 'power4.out',
-      })
       chapterMotion()
       gsap.utils
         .toArray<HTMLElement>('.block>small,.workHeader small')

@@ -1,132 +1,79 @@
-'use client'
+﻿'use client'
 
-import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
+import { motion, useReducedMotion } from 'framer-motion'
+import { useState } from 'react'
 import styles from './Opening.module.css'
 
-export default function Opening() {
-  const ref = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    const cover = ref.current!
-    const [lift] = cover.getAnimations()
-    if (
-      !lift ||
-      location.hash ||
-      window.scrollY > 0 ||
-      lift.playState === 'finished'
-    ) {
-      cover.hidden = true
-      return
-    }
+const greetings = [
+  ['id', 'Halo'],
+  ['en', 'Hello'],
+  ['ja', 'こんにちは'],
+  ['fr', 'Bonjour'],
+  ['es', 'Hola'],
+  ['ko', '안녕하세요'],
+  ['it', 'Ciao'],
+  ['ar', 'مرحبا'],
+  ['de', 'Hallo'],
+  ['zh', '你好'],
+  ['pt', 'Olá'],
+  ['hi', 'नमस्ते'],
+  ['tr', 'Merhaba'],
+  ['sw', 'Jambo'],
+] as const
 
-    // Sync to the curtain's CSS clock, even if hydration arrived late.
-    const timing = lift.effect!.getTiming()
-    const revealAt = (timing.delay ?? 0) + Number(timing.duration) * 0.37
-    const wait = Math.max(0, revealAt - Number(lift.currentTime)) / 1000
-    const enter = gsap
-      .timeline({ delay: wait })
-      .fromTo(
-        'h1 span',
-        { yPercent: 108 },
-        { yPercent: 0, duration: 0.78, ease: 'power4.out', stagger: 0.075 },
-      )
-      .fromTo(
-        '.hero .role span',
-        { opacity: 0, y: 9, filter: 'blur(4px)' },
-        {
-          opacity: 1,
-          y: 0,
-          filter: 'blur(0px)',
-          ease: 'power2.out',
-          duration: 0.48,
-          stagger: 0.045,
-        },
-        0.17,
-      )
+const first = 0.52
+const interval = 0.21
+const last = 0.42
+const liftDelay = first + (greetings.length - 2) * interval + last
+const liftDuration = 0.95
 
-    const listeners = new AbortController()
-    const options = { passive: true, signal: listeners.signal }
-    function dismiss() {
-      cover.hidden = true
-      listeners.abort()
-    }
-    function skip() {
-      dismiss()
-      enter.progress(1)
-    }
-    function onScroll() {
-      if (scrollY > 0) skip()
-    }
-    window.addEventListener('scroll', onScroll, options)
-    window.addEventListener('wheel', skip, options)
-    window.addEventListener('touchmove', skip, options)
-    window.addEventListener('keydown', skip, options)
-    window.addEventListener('hashchange', skip, options)
-    cover.addEventListener('click', skip, options)
-    lift.addEventListener('finish', dismiss, options)
-    lift.addEventListener('cancel', skip, options)
-    return () => {
-      listeners.abort()
-      enter.revert()
-    }
-  }, [])
-
+function OpeningCurve() {
   return (
-    <button
-      type="button"
-      className={styles.cover}
-      ref={ref}
-      aria-label="Skip intro"
-    >
-      <span className={styles.sheet} aria-hidden="true">
-        {[0, 1].map((side) => (
-          <svg
-            key={side}
-            className={styles.orbit}
-            viewBox="-320 -320 640 640"
-            fill="none"
-            stroke="currentColor"
-          >
-            {Array.from({ length: 28 }, (_, i) => (
-              <ellipse
-                key={i}
-                rx={293 - i * 3.7}
-                ry={155 - i * 2.5}
-                transform={'rotate(' + (i * 2.6 - 36) + ')'}
-              />
-            ))}
-          </svg>
-        ))}
-        <span className={styles.mark}>
-          <span className={styles.mask}>
-            {Array.from('resta', (letter, i) => (
-              <span
-                key={letter}
-                style={{ animationDelay: 0.06 + i * 0.059 + 's' }}
-              >
-                {letter}
-              </span>
-            ))}
-          </span>
-          <svg
-            className={styles.star}
-            viewBox="0 0 100 100"
-            fill="currentColor"
-          >
-            {[0, 45, 90, 135].map((angle) => (
-              <rect
-                x="44"
-                y="2"
-                width="12"
-                height="96"
-                transform={'rotate(' + angle + ' 50 50)'}
-                key={angle}
-              />
-            ))}
-          </svg>
-        </span>
-        <span className={styles.skip}>Skip intro ↗</span>
-      </span>
-    </button>
+    <svg className={styles.curve} viewBox="0 0 100 10" preserveAspectRatio="none">
+      <path d="M0 0 H100 C80 13.333 20 13.333 0 0 Z" />
+    </svg>
   )
 }
+
+export default function Opening() {
+  const [finished, setFinished] = useState(false)
+  const reducedMotion = useReducedMotion()
+  if (finished || reducedMotion) return null
+
+  return (
+    <motion.div
+      className={styles.panel}
+      aria-hidden="true"
+      initial={{ y: 'calc(0% - 0vw)' }}
+      animate={{ y: 'calc(-100% - 5.5vw)' }}
+      transition={{ delay: liftDelay, duration: liftDuration, ease: [0.76, 0, 0.24, 1] }}
+      onAnimationComplete={() => setFinished(true)}
+    >
+      {greetings.map(([lang, word], i) => {
+        const opening = i === 0
+        const closing = i === greetings.length - 1
+        const delay = opening ? 0 : first + (i - 1) * interval
+        const duration = opening ? first : closing ? last : interval
+        return (
+          <motion.span
+            key={lang}
+            lang={lang}
+            className={styles.greeting}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: closing ? [0, 1, 1] : [0, 1, 1, 0] }}
+            transition={{
+              delay,
+              duration,
+              times: closing ? [0, 0, 1] : [0, opening ? 0.7 : 0, 1, 1],
+              ease: 'easeInOut',
+            }}
+          >
+            {word}
+          </motion.span>
+        )
+      })}
+      <OpeningCurve />
+    </motion.div>
+  )
+}
+

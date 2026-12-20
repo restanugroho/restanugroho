@@ -1,0 +1,116 @@
+.link {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  padding: 1.25em 1.3vw;
+  margin: -1.25em -1.3vw;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link { pointer-events: none; }
+
+  .link::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    pointer-events: auto;
+  }
+}
+
+.link > span {
+  position: relative;
+  display: block;
+  pointer-events: none;
+}
+
+.link .dot {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - .83em);
+}
+
+.link .dot::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: .34em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateX(-50%) scale(0);
+  transition: transform 170ms ease-in;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:is(:hover:not([data-release]), [data-pulled]) .dot::after {
+    transform: translateX(-50%) scale(1);
+    transition: transform 280ms cubic-bezier(.2, .9, .3, 1.45);
+  }
+}
+
+.link:focus-visible .dot::after {
+  transform: translateX(-50%) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link .dot::after, .link:is(:hover:not([data-release]), [data-pulled]) .dot::after { transition: none; }
+}
+
+.link .swap {
+  display: grid;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.swap > span {
+  grid-area: 1 / 1;
+  transition: transform 700ms cubic-bezier(.65, 0, .25, 1);
+}
+
+.swap > span:last-child {
+  transform: translateX(105%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:is(:hover:not([data-release]), [data-pulled]) .swap > span:first-child { transform: translateX(-105%); }
+  .link:is(:hover:not([data-release]), [data-pulled]) .swap > span:last-child { transform: translateX(0); }
+}
+
+.link:focus-visible .swap > span:first-child { transform: translateX(-105%); }
+.link:focus-visible .swap > span:last-child { transform: translateX(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .swap > span { transition: none; }
+}
+
+.link .label {
+  display: flex;
+  align-items: center;
+  gap: .25em;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .link:focus-visible .icon { animation: turn 950ms cubic-bezier(.5, 0, .2, 1); }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .link:is(:hover:not([data-release]), [data-pulled]) .icon { animation: turn 950ms cubic-bezier(.5, 0, .2, 1); }
+}
+
+@keyframes turn {
+  to { transform: rotate(360deg); }
+}

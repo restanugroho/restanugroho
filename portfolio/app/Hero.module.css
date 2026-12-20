@@ -332,6 +332,11 @@
 }
 
 .skills, .projects { --corner-width: min(38vw, 57svh); }
+.cardStop { position: absolute; left: 0; width: 1px; height: 1px; }
+.projectTravel { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cardStop { top: 0 !important; }
+}
 
 .projects::before {
   content: '';
@@ -396,19 +401,31 @@
 .thumbnail img { object-fit: cover; object-position: center top; }
 .projectCard h3 { margin-top: .35em; font-size: min(3.3vw, 6svh); letter-spacing: -.055em; line-height: 1.1; }
 .projectCard p { margin-top: .4em; line-height: 1.35; }
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-top: 1em;
+  font-size: min(1em, 3.2vw);
+}
 .projectCard a {
   justify-self: start;
   display: flex;
   align-items: center;
-  gap: 1.5em;
-  margin-top: 1em;
-  padding: .72em 1.25em;
+  gap: .35em;
+  padding: .85em 1em;
   border-radius: 100px;
   text-decoration: none;
   background: var(--blue);
   color: white;
   font-weight: 600;
 }
+.cardActions a:last-child {
+  background: transparent;
+  color: inherit;
+  padding-inline: 0;
+}
+.cardActions a:last-child:hover { text-decoration: underline; }
 .projectCard a span { font-size: 1.25em; line-height: 1; transition: translate 200ms; }
 .projectCard a:hover span { translate: 12% -12%; }
 
@@ -480,7 +497,7 @@
 .ribbon svg { color: var(--blue); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .projects::after { content: ''; display: block; height: var(--travel, 125svh); }
+  .projectTravel { display: block; }
   .reel { animation: unwind 30s linear infinite; }
   .backRibbon .reel { animation-direction: reverse; }
   @supports (animation-timeline: view()) {

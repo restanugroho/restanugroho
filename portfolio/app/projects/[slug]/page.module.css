@@ -1,0 +1,48 @@
+.page {
+  background: white;
+  color: var(--blue);
+  min-height: 100svh;
+  padding: 4svh max(5vw, (100vw - 1480px) / 2) 8svh;
+  font-size: clamp(16px, 1.35vw, 23px);
+  line-height: 1.45;
+}
+.page nav { display: flex; justify-content: space-between; }
+.page a { font-weight: 600; text-decoration: none; }
+.page a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.page h1 {
+  margin: .45em 0 .3em;
+  font-size: min(12vw, 190px);
+  letter-spacing: -.075em;
+  line-height: 1;
+}
+.page h2 { font-size: 1.6em; letter-spacing: -.045em; line-height: 1.15; }
+.intro {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: 4vw;
+  margin-bottom: 8svh;
+}
+.intro img { width: 100%; height: auto; border-radius: 1em; border: 1px solid #154aff33; }
+.intro strong { display: block; margin: 1em 0 .45em; }
+.intro a {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  margin-top: 1.5em;
+  border-radius: 3em;
+  padding: .75em 1.4em;
+}
+.page section {
+  display: grid;
+  grid-template-columns: 6% 35% 1fr;
+  gap: 2vw;
+  border-top: 1px solid;
+  padding: 1.75em 0;
+}
+.page footer { text-align: right; margin-top: 2em; }
+@media (max-width: 800px) {
+  .intro { grid-template-columns: 1fr; gap: 2em; }
+  .page section { grid-template-columns: 2em 1fr; gap: .75em; }
+  .page section p { grid-column: 2; }
+}

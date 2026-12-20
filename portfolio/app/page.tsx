@@ -1,6 +1,7 @@
 import Hero from './Hero'
 import AboutLink from './AboutLink'
 import ProjectCards from './ProjectCards'
+import { projects, ribbonTravel, cardTravel } from './projects'
 import Opening from './Opening'
 import HeroScroll from './HeroScroll'
 import Stack from './Stack'
@@ -76,6 +77,10 @@ export default function Home() {
           <div className={styles.skillTravel} aria-hidden="true" />
         </section>
         <section id="project" tabIndex={-1} aria-label="My Project" className={styles.projects}>
+          {projects.map(({ slug }, index) => (
+            <span key={slug} id={`work-${slug}`} className={styles.cardStop}
+              style={{ top: (ribbonTravel + (index + 1) * cardTravel) + 'svh' }} />
+          ))}
           <svg className={styles.spill} viewBox="0 0 500 260" aria-hidden="true">
             <path d="M35 -2 C35 135 -38 203 -151 177 S-298 70 -458 126 S-690 256 -916 168 S-1240 72 -1600 170 V-2 Z
                      M85 -2 C85 115 158 150 240 112 S382 35 510 82 V-2 Z" />
@@ -85,6 +90,7 @@ export default function Home() {
             <ProjectRibbon reverse />
             <ProjectRibbon />
           </div>
+          <div className={styles.projectTravel} style={{ height: (ribbonTravel + projects.length * cardTravel) + 'svh' }} />
         </section>
       </main>
     </>

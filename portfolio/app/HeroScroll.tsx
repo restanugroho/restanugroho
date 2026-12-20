@@ -5,6 +5,7 @@ import { motion, useTransform } from 'framer-motion'
 import { useMagneticMotion } from './components/MagneticLink'
 import { OpeningCurve } from './Opening'
 import styles from './Hero.module.css'
+import { ribbonTravel as opening, cardTravel as step } from './projects'
 
 function SidebarLink({ href, children }: { href: string; children: string }) {
   const { x, y, enter, follow, reset } = useMagneticMotion()
@@ -51,10 +52,7 @@ export default function HeroScroll({ children }: { children: ReactNode }) {
     const projects = document.getElementById('project')!
     const deck = projects.querySelector<HTMLElement>('.' + styles.deck)!
     const cards = Array.from(deck.querySelectorAll<HTMLElement>('article'))
-    const opening = 125
-    const step = 80
     const distanceUnits = opening + cards.length * step
-    projects.style.setProperty('--travel', distanceUnits + 'svh')
 
     function moveCards(position: number) {
       const width = cards[0].offsetWidth

@@ -99,7 +99,9 @@ export function Sculpture() {
           alpha: true,
           antialias: true,
         })
-        renderer.setPixelRatio(Math.min(devicePixelRatio, 1.65))
+        renderer.setPixelRatio(
+          Math.min(devicePixelRatio, innerWidth < 760 ? 1.35 : 1.65),
+        )
         const scene = new T.Scene()
         const camera = new T.PerspectiveCamera(25, 1, 0.1, 30)
         camera.position.z = 9.5
@@ -143,16 +145,28 @@ export function Sculpture() {
           px = 0,
           py = 0,
           targetX = 0,
-          targetY = 0
+          targetY = 0,
+          hoverX = 0,
+          hoverY = 0,
+          velocityX = 0,
+          velocityY = 0,
+          previousTime = 0
         const reduced = matchMedia('(prefers-reduced-motion: reduce)')
         function draw(time: number) {
-          if (!visible) return
+          if (!visible || document.hidden) return
           if (!reduced.matches) frame = requestAnimationFrame(draw)
           const dt = last ? Math.min(50, time - last) : 16
           last = time
           const ease = reduced.matches ? 1 : 1 - Math.exp(-dt / 105)
-          x += (targetX - x) * ease
-          y += (targetY - y) * ease
+          if (!drag && !reduced.matches) {
+            const decay = Math.exp(-dt / 135)
+            targetX += velocityX * 135 * (1 - decay)
+            targetY += velocityY * 135 * (1 - decay)
+            velocityX *= decay
+            velocityY *= decay
+          }
+          x += (targetX + hoverX - x) * ease
+          y += (targetY + hoverY - y) * ease
           if (!drag && !reduced.matches) spin += dt * 0.000063
           const travel = reduced.matches
             ? 0
@@ -190,19 +204,41 @@ export function Sculpture() {
         function start(e: PointerEvent) {
           if (!e.isPrimary) return
           drag = true
+          previousTime = e.timeStamp
+          targetX += hoverX
+          targetY += hoverY
+          hoverX = hoverY = velocityX = velocityY = 0
           px = e.clientX
           py = e.clientY
           canvas.setPointerCapture(e.pointerId)
         }
         function move(e: PointerEvent) {
-          if (!e.isPrimary || !drag) return
-          targetX += (e.clientX - px) * 0.012
-          targetY += (e.clientY - py) * 0.012
+          if (!e.isPrimary) return
+          if (!drag) {
+            if (e.pointerType === 'mouse' && !reduced.matches) {
+              hoverX = (e.offsetX / canvas.clientWidth - 0.5) * 0.48
+              hoverY = (e.offsetY / canvas.clientHeight - 0.5) * 0.36
+            }
+            return
+          }
+          const dx = (e.clientX - px) * 0.012,
+            dy = (e.clientY - py) * 0.012
+          const elapsed = Math.max(8, e.timeStamp - previousTime)
+          previousTime = e.timeStamp
+          velocityX = Math.max(-0.009, Math.min(0.009, dx / elapsed))
+          velocityY = Math.max(-0.009, Math.min(0.009, dy / elapsed))
+          targetX += dx
+          targetY += dy
           px = e.clientX
           py = e.clientY
           if (reduced.matches) restart()
         }
-        function stop() {
+        function leave() {
+          hoverX = hoverY = 0
+        }
+        function stop(e: PointerEvent) {
+          if (e.timeStamp - previousTime > 75 || reduced.matches)
+            velocityX = velocityY = 0
           drag = false
         }
         function rotate(e: KeyboardEvent) {
@@ -216,6 +252,8 @@ export function Sculpture() {
           else targetY += e.key === 'ArrowUp' ? -0.35 : 0.35
           if (reduced.matches) restart()
         }
+        document.addEventListener('visibilitychange', restart)
+        canvas.addEventListener('pointerleave', leave)
         canvas.addEventListener('keydown', rotate)
         canvas.addEventListener('pointerdown', start)
         canvas.addEventListener('pointermove', move)
@@ -225,6 +263,8 @@ export function Sculpture() {
           io.disconnect()
           ro.disconnect()
           cancelAnimationFrame(frame)
+          document.removeEventListener('visibilitychange', restart)
+          canvas.removeEventListener('pointerleave', leave)
           canvas.removeEventListener('keydown', rotate)
           canvas.removeEventListener('pointerdown', start)
           canvas.removeEventListener('pointermove', move)

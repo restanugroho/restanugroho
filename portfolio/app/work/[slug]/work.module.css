@@ -1,0 +1,143 @@
+.case {
+  padding: 0 5vw;
+  background: #f6f8ff;
+}
+.case nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 32px 0;
+  color: var(--blue);
+  font-weight: 600;
+}
+.grid,
+.info {
+  display: grid;
+  grid-template-columns: 42fr 52fr;
+  align-items: center;
+  gap: 6vw;
+  padding: 5vw 0;
+}
+.case small {
+  color: var(--blue);
+}
+.case h1 {
+  font-size: clamp(52px, 6.4vw, 146px);
+  margin: 0.19em 0 0.3em;
+  line-height: 0.99;
+  letter-spacing: -0.07em;
+  overflow-wrap: anywhere;
+}
+.case p {
+  font-size: clamp(17px, 1.5vw, 30px);
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: #34446a;
+  max-width: 48ch;
+}
+.action {
+  display: inline-block;
+  border-radius: 50px;
+  background: var(--blue);
+  color: white;
+  padding: 15px 22px;
+  margin-top: 26px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.cover {
+  container-type: inline-size;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.cover > div {
+  aspect-ratio: 1.18;
+}
+.cover :global(.device) {
+  width: 33%;
+}
+.cover :global(.fanLayer) {
+  width: 62%;
+}
+.info {
+  grid-template-columns: 56fr 32fr;
+  align-items: start;
+  background: white;
+  margin: 0 -5vw;
+  padding: 6vw 5vw;
+}
+.case h2 {
+  margin: 0 0 20px;
+  font-size: clamp(34px, 4vw, 84px);
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+}
+.info ul {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  font-size: clamp(20px, 2vw, 42px);
+  letter-spacing: -0.042em;
+  line-height: 1.45;
+}
+.next {
+  display: block;
+  margin: 0 -5vw;
+  padding: 6vw 5vw;
+  background: var(--blue);
+  color: white;
+  font-size: clamp(34px, 6vw, 140px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+}
+.next small {
+  display: block;
+  color: #caff85;
+  margin-bottom: 20px;
+}
+@media (max-width: 800px) {
+  .grid,
+  .info {
+    grid-template-columns: 100%;
+    gap: 32px;
+    padding-block: 32px 48px;
+  }
+  .case h1 {
+    font-size: 12vw;
+  }
+  .cover > div {
+    aspect-ratio: 1.4;
+  }
+  .case nav {
+    padding: 22px 0;
+  }
+  .next {
+    padding-block: 48px;
+  }
+  .action {
+    font-size: 14px;
+    padding: 14px 18px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cover {
+    animation: reveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .grid section {
+    animation: slide 0.65s ease-out both;
+  }
+  @keyframes reveal {
+    from {
+      clip-path: inset(8% 50% round 24px);
+    }
+    to {
+      clip-path: inset(0 round 22px);
+    }
+  }
+  @keyframes slide {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+  }
+}

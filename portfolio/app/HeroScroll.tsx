@@ -47,6 +47,12 @@ export default function HeroScroll({ children }: { children: ReactNode }) {
     const container = root.current!
     const hero = container.querySelector<HTMLElement>('section')!
     const about = container.querySelector<HTMLElement>('#about')!
+    const skills = document.getElementById('skills')!
+    const titleLetters = skills.querySelectorAll<HTMLElement>('h2 span')
+    const keyboard = skills.querySelector<HTMLElement>('.instrument')!
+    const intro = skills.querySelector<HTMLElement>('.' + styles.skillTravel)!
+    const keyCount = keyboard.querySelectorAll('button').length
+    const lowerStroke = skills.querySelector<SVGPathElement>('#lower-stroke')!.ownerSVGElement!
     const bio = about.querySelector('p')!
     const letters = Array.from(bio.querySelectorAll<HTMLSpanElement>('span > span'))
     const fadeLength = 4
@@ -102,9 +108,46 @@ export default function HeroScroll({ children }: { children: ReactNode }) {
     function leave() {
       hovering = false
     }
+    function skillRange() {
+      const box = skills.getBoundingClientRect()
+      const travel = Math.max(1, intro.offsetHeight)
+      const run = Math.max(1, box.height - window.innerHeight - travel)
+      return { box, travel, run }
+    }
+    function seekSkill(event: Event) {
+      if (reduced.matches) return
+      const index = (event as CustomEvent<number>).detail
+      const { box, travel, run } = skillRange()
+      // Center the selected key in its scroll interval so either direction works.
+      const offset = travel + run * (index + .5) / keyCount
+      window.scrollBy({ top: box.top + offset, behavior: 'instant' })
+    }
     function update() {
       frame = 0
       const y = Math.max(0, window.scrollY)
+      const { box: skillBox, travel, run } = skillRange()
+      const entry = clamp(1 - skillBox.top / window.innerHeight)
+      const skillProgress = reduced.matches ? 1 : entry
+      const titleStart = window.innerHeight * .42
+      const sequence = reduced.matches ? 0 : clamp((-skillBox.top - travel) / run)
+      const keyIndex = Math.min(keyCount - 1, Math.floor(sequence * keyCount))
+      if (keyboard.dataset.skill !== String(keyIndex)) keyboard.dataset.skill = String(keyIndex)
+      const titleDistance = titleStart + travel * .395
+      const titleProgress = reduced.matches ? 1 : clamp((titleStart - skillBox.top) / titleDistance)
+      const dock = reduced.matches ? 1 : smooth((-skillBox.top / travel - .43) / .54)
+      const keyboardProgress = smooth((dock - .18) / .82)
+      keyboard.inert = keyboardProgress < .85 || skillBox.bottom < window.innerHeight * .5
+      keyboard.style.setProperty('--keyboard', String(keyboardProgress))
+      skills.style.setProperty('--dock', String(dock))
+      skills.style.setProperty('--ink-offset', String(.64 - .76 * (dock + sequence * 6)))
+      titleLetters.forEach((letter, index) => {
+        const fraction = smooth((titleProgress * (titleLetters.length + 1) - index) / 2)
+        letter.style.setProperty('--reveal', String(fraction))
+      })
+      skills.style.setProperty('--upper', String(.76 - .88 * smooth((skillProgress - .04) / .94)))
+      const lowerBox = lowerStroke.getBoundingClientRect()
+      const visibleStroke = clamp((window.innerHeight - lowerBox.top) / lowerBox.height)
+      lowerStroke.style.setProperty('--lower', String(.76 - .88 * visibleStroke))
       const distance = container.offsetHeight - about.offsetHeight
       const start = hero.offsetHeight * .46
       const reveal = reduced.matches ? 1 : clamp((y - start) / Math.max(1, distance * .95 - start))
@@ -142,7 +185,10 @@ export default function HeroScroll({ children }: { children: ReactNode }) {
       style.setProperty('--name-opacity', String(clamp(1.5 - p * 2.5)))
       style.setProperty('--white', String(clamp((p - .12) / .35)))
       style.setProperty('--zoom', String(1 + 6 * p ** 3))
-      container.style.setProperty('--wash', String(clamp((p - .72) / .25)))
+      const wash = clamp((p - .72) / .25)
+      container.style.setProperty('--wash', String(wash))
+      const exit = smooth((.26 - skillBox.bottom / window.innerHeight) / .2)
+      container.style.setProperty('--menu-tone', String(wash * (1 - smooth((entry - .75) / .2) + exit)))
 
       if (y !== last && !reduced.matches) {
         const now = performance.now()
@@ -152,13 +198,19 @@ export default function HeroScroll({ children }: { children: ReactNode }) {
         speed = Math.max(speed, target)
         lastScroll = now
       }
-      if (!momentum && !reduced.matches) momentum = requestAnimationFrame(animateName)
+      if (progress >= .61) {
+        cancelAnimationFrame(momentum)
+        momentum = 0
+      } else if (!momentum && !reduced.matches) {
+        momentum = requestAnimationFrame(animateName)
+      }
       last = y
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update)
     }
     update()
+    keyboard.addEventListener('skill-select', seekSkill)
     portrait.addEventListener('pointerenter', enter)
     portrait.addEventListener('pointerleave', leave)
     window.addEventListener('scroll', schedule, { passive: true })
@@ -166,6 +218,7 @@ export default function HeroScroll({ children }: { children: ReactNode }) {
     reduced.addEventListener('change', schedule)
     return () => {
       portrait.removeEventListener('pointerenter', enter)
+      keyboard.removeEventListener('skill-select', seekSkill)
       portrait.removeEventListener('pointerleave', leave)
       cancelAnimationFrame(frame)
       cancelAnimationFrame(momentum)

@@ -319,6 +319,124 @@
   background: linear-gradient(var(--blue), var(--blue)) center / .075em 100% no-repeat;
 }
 
+.projects {
+  min-height: 100dvh;
+  background: white;
+  outline: none;
+}
+.skills {
+  position: relative;
+  min-height: 100dvh;
+  background: var(--blue);
+  view-timeline: --skills block;
+}
+
+.skillStage {
+  height: 100dvh;
+  position: relative;
+  overflow: clip;
+  display: grid;
+  place-items: center;
+  color: white;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skillTravel { height: 165svh; }
+  .skills::after { content: ''; display: block; height: 360svh; }
+  .skillStage {
+    position: sticky;
+    top: 0;
+  }
+}
+
+.skillTitle {
+  position: relative;
+  z-index: 1;
+  transform: translateY(calc(-36dvh * var(--dock, 0))) scale(calc(1 - .56 * var(--dock, 0)));
+  margin: 0;
+  font-size: min(15vw, 23svh);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.06em;
+  word-spacing: .06em;
+  padding-inline: .06em .13em;
+  overflow: clip;
+}
+
+.skillTitle span {
+  display: inline-block;
+  opacity: var(--reveal, 1);
+  transform: translateY(calc((1 - var(--reveal, 1)) * 100%));
+}
+.skillTitle span:nth-child(3) { margin-left: .24em; }
+
+.upperStroke, .lowerStroke {
+  position: absolute;
+  width: min(38vw, 57svh);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 50;
+  stroke-linecap: round;
+  stroke-dasharray: .76 1.24;
+  pointer-events: none;
+}
+.upperStroke {
+  top: 0;
+  left: 0;
+  stroke-dashoffset: var(--upper, -.12);
+}
+.lowerStroke {
+  right: 0;
+  bottom: 0;
+  stroke-dashoffset: -.12;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lowerStroke {
+    stroke-dashoffset: var(--lower, .76);
+  }
+}
+.ink {
+  stroke: var(--black);
+  stroke-dasharray: .76 .76;
+  stroke-dashoffset: var(--ink-offset, -.12);
+  opacity: clamp(0, calc(var(--dock, 0) * 100), 1);
+}
+@media (max-aspect-ratio: 1/1) {
+  .upperStroke, .lowerStroke { width: min(68vw, 49svh); }
+  .skillTitle {
+    font-size: 20vw;
+    transform: translateY(calc((max(14dvh, min(45vw, 34svh)) - 50dvh) * var(--dock, 0))) scale(calc(1 - .56 * var(--dock, 0)));
+  }
+}
+
+.skillsCurve {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: clamp(48px, 7vw, 12svh);
+  fill: var(--blue);
+  transform-origin: bottom;
+  transform: scaleY(-1) translateY(100%);
+  pointer-events: none;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .skillsCurve {
+      animation: rise auto ease-in-out both;
+      animation-timeline: --skills;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes rise {
+  0%, 100% { transform: scaleY(0) translateY(100%); }
+  35% { transform: scaleY(-1.12) translateY(100%); }
+  62% { transform: scaleY(-.76) translateY(100%); }
+}
+
 .menu, .links {
   --menu-size: clamp(55.692px, 5.355vw, 85.68px);
   --menu-gap: clamp(16px, 2.5vw, 40px);
@@ -365,7 +483,7 @@
   content: '';
   position: absolute;
   inset: 0 -18% -40%;
-  background: color-mix(in srgb, var(--blue) calc(var(--wash, 0) * 100%), #092278);
+  background: color-mix(in srgb, var(--blue) calc(var(--menu-tone, 0) * 100%), #092278);
   border-radius: 50% 50% 0 0;
   transform: translateY(75%);
   transition: transform 480ms cubic-bezier(.55, 0, .3, 1), border-radius 480ms;
@@ -558,6 +676,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .scene .hero { position: sticky; top: 0; overflow: clip; }
+  .scene[data-about] .hero { visibility: hidden; }
+  .scene[data-about] { background: white; }
   .scene { --distance: 215lvh; }
   .scene::after { content: ''; display: block; height: var(--distance); }
   .about {

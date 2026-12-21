@@ -1,7 +1,6 @@
-﻿import Image from 'next/image'
+import Image from 'next/image'
 import portrait from '../images/resta-2110.png'
 import waterfall from '../images/ignite/20261123_083959.jpg.jpeg'
-import garden from '../images/ignite/20261124_105821(2).jpg.jpeg'
 import beach from '../images/ignite/20261204_154328.jpg.jpeg'
 import summit from '../images/ignite/3434.jpg.jpeg'
 import styles from './Hero.module.css'
@@ -25,7 +24,7 @@ export default function Hero() {
         <div className={styles.bounce}>
           <Image src={portrait} alt="Resta Nugroho" fill preload sizes="80svh" />
           <div className={styles.album} aria-hidden="true" style={{ maskImage: `url("${portrait.src}")` }}>
-            {[garden, summit, waterfall, beach].map(photo => (
+            {[summit, waterfall, beach].map(photo => (
               <Image key={photo.src} src={photo} alt="" fill sizes="65svh" />
             ))}
           </div>

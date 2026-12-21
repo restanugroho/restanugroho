@@ -10,11 +10,11 @@
 }
 .pad {
   position: relative;
-  aspect-ratio: 7.3 / 4.1;
+  aspect-ratio: 8.3 / 4.1;
   user-select: none;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  padding: 7% 9%;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 6% 8%;
   gap: 1%;
 }
 .pad::before {
@@ -52,7 +52,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 12.32%;
+  width: 10.84%;
   height: 21%;
   background: transparent;
   box-shadow: none;

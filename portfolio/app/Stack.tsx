@@ -17,6 +17,7 @@ import {
   siGithub,
   siVercel,
   siPhp,
+  siCoreldraw,
 } from 'simple-icons'
 import Keyboard from './Keyboard'
 
@@ -129,16 +130,35 @@ const rows = [
     'Language',
     'Handling requests, form submissions and server-side integrations.',
   ],
+  [
+    { path: '', label: 'Ps' },
+    'Adobe Photoshop',
+    'Design',
+    'Retouching photos and combining images for digital artwork.',
+  ],
+  [
+    { path: '', label: 'Ai' },
+    'Adobe Illustrator',
+    'Design',
+    'Drawing vector illustrations, icons and scalable logos.',
+  ],
+  [
+    siCoreldraw,
+    'CorelDRAW',
+    'Design',
+    'Creating vector graphics and preparing layouts for print.',
+  ],
 ] as const
 
 export default function Stack() {
-  const keys = 'QWERTYASDFGHZXCVBN'
+  const keys = 'QWERTYASDFGHZXCVBNUJM'
   const skills = rows.map(([icon, name, group, description], i) => ({
     key: keys[i],
     name,
     group,
     description,
     path: icon.path,
+    label: 'label' in icon ? icon.label : undefined,
     color: [
       '#007ea3',
       '#2265c8',
@@ -158,7 +178,12 @@ export default function Stack() {
       '#171827',
       '#191b29',
       '#6965a6',
+      '#006dcc',
+      '#bf5100',
+      '#248423',
     ][i],
   }))
-  return <Keyboard skills={skills} />
+  // Keep the original shortcuts and place the design tools in the new column.
+  const layout = [0, 1, 2, 3, 4, 5, 18, 6, 7, 8, 9, 10, 11, 19, 12, 13, 14, 15, 16, 17, 20]
+  return <Keyboard skills={layout.map(index => skills[index])} />
 }

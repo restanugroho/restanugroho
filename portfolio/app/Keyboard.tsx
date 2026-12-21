@@ -10,6 +10,7 @@ type Skill = {
   name: string
   description: string
   path: string
+  label?: string
   color: string
 }
 
@@ -108,7 +109,11 @@ export default function Keyboard({ skills }: { skills: Skill[] }) {
             onPointerDown={() => press(i)} onPointerUp={() => press(-1)}
             onPointerLeave={() => press(-1)} onPointerCancel={() => press(-1)}>
             <svg viewBox="0 0 24 24" fill={skill.color} aria-hidden="true">
-              <path d={skill.path} />
+              {skill.label ? (
+                <text x="12" y="18.5" textAnchor="middle" fontSize="18" fontWeight="700" letterSpacing="-.8">
+                  {skill.label}
+                </text>
+              ) : <path d={skill.path} />}
             </svg>
           </MagneticKey>
         ))}

@@ -94,16 +94,15 @@
   }
 
   .portrait:hover .album img {
-    animation: revealPhoto 1.4s ease-in-out var(--album-delay) infinite;
+    animation: revealPhoto 1.05s ease-in-out var(--album-delay) infinite;
   }
   .portrait:hover .album img:nth-child(2) { animation-delay: calc(var(--album-delay) + 350ms); }
   .portrait:hover .album img:nth-child(3) { animation-delay: calc(var(--album-delay) + 700ms); }
-  .portrait:hover .album img:nth-child(4) { animation-delay: calc(var(--album-delay) + 1050ms); }
 }
 
 @keyframes revealPhoto {
-  0%, 30%, 100% { opacity: 0; }
-  5%, 25% { opacity: 1; }
+  0%, 40%, 100% { opacity: 0; }
+  6.67%, 33.33% { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

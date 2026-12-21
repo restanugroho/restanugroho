@@ -48,7 +48,7 @@ export function mount(pad: HTMLDivElement) {
   if (!canvas.getContext('webgl2', { alpha: true, antialias: true })) return () => {}
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true })
   const scene = new T.Scene()
-  const camera = new T.OrthographicCamera(-3.65, 3.65, 2.05, -2.05, .1, 40)
+  const camera = new T.OrthographicCamera(-4.15, 4.15, 2.05, -2.05, .1, 40)
   camera.position.z = 12
   const board = new T.Group()
   scene.add(board, new T.HemisphereLight(0xfffcf6, 0x8293b4, 1.55))
@@ -64,16 +64,16 @@ export function mount(pad: HTMLDivElement) {
     return mesh
   }
   // Graphite chassis, machined bevel, and a dark recessed switch plate.
-  part(shell([[3.08,1.58,.1,-.38],[3.2,1.7,.15,-.27],[3.2,1.7,.15,-.07],
-    [3.15,1.65,.11,-.02]]), 0x1d2230, .28)
-  part(shell([[3.16,1.66,.11,-.025],[3.16,1.66,.11,.085],[3.125,1.625,.1,.12]]), 0x515968, .25)
-  part(shell([[3.05,1.55,.065,.12],[3.05,1.55,.065,.125]]), 0x080a10)
+  part(shell([[3.58,1.58,.1,-.38],[3.7,1.7,.15,-.27],[3.7,1.7,.15,-.07],
+    [3.65,1.65,.11,-.02]]), 0x1d2230, .28)
+  part(shell([[3.66,1.66,.11,-.025],[3.66,1.66,.11,.085],[3.625,1.625,.1,.12]]), 0x515968, .25)
+  part(shell([[3.55,1.55,.065,.12],[3.55,1.55,.065,.125]]), 0x080a10)
   const cap = makeKeycap()
   const keys = Array.from(pad.querySelectorAll('button'), (button, i) => {
     const mesh = part(cap, 0xf2f1eb)
     mesh.material.vertexColors = true
-    mesh.position.set(i % 6 - 2.5, .91 - Math.floor(i / 6), .37)
-    mesh.rotation.x = [.08, .015, -.055][Math.floor(i / 6)]
+    mesh.position.set(i % 7 - 3, .91 - Math.floor(i / 7), .37)
+    mesh.rotation.x = [.08, .015, -.055][Math.floor(i / 7)]
     return { button, mesh, icon: button.querySelector('svg')!, origin: mesh.position.clone() }
   })
 
@@ -164,7 +164,7 @@ export function mount(pad: HTMLDivElement) {
     if (!frame && visible) frame = requestAnimationFrame(draw)
   }
   const resize = new ResizeObserver(() => {
-    unit = pad.clientWidth / 7.3
+    unit = pad.clientWidth / 8.3
     renderer.setPixelRatio(Math.min(1.5, devicePixelRatio))
     renderer.setSize(pad.clientWidth, pad.clientHeight, false)
     wake()
